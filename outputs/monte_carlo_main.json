@@ -1,0 +1,86 @@
+{
+ "n_seeds": 12,
+ "strategies": [
+  {
+   "strategy": "Adjusted estimates only (no experiments)",
+   "mean_net": 351935.7392877393,
+   "mean_regret": 533.1245341164953,
+   "exact_match": 1.0,
+   "funded_null": 0.0
+  },
+  {
+   "strategy": "CausalMind (pilot, update, roll out)",
+   "mean_net": 308556.07903621683,
+   "mean_regret": 43912.78478563895,
+   "exact_match": 0.5833333333333334,
+   "funded_null": 0.0
+  },
+  {
+   "strategy": "Correlation playbook (act on raw gaps >= 1 pt)",
+   "mean_net": 275276.0754576945,
+   "mean_regret": 77192.7883641613,
+   "exact_match": 0.4166666666666667,
+   "funded_null": 0.3333333333333333
+  },
+  {
+   "strategy": "Do nothing",
+   "mean_net": 0.0,
+   "mean_regret": 352468.8638218558,
+   "exact_match": 0.0,
+   "funded_null": 0.0
+  },
+  {
+   "strategy": "Fix everything",
+   "mean_net": 177762.82631257735,
+   "mean_regret": 174706.03750927842,
+   "exact_match": 0.0,
+   "funded_null": 1.0
+  },
+  {
+   "strategy": "Oracle (knows true effects)",
+   "mean_net": 352468.8638218558,
+   "mean_regret": 0.0,
+   "exact_match": 1.0,
+   "funded_null": 0.0
+  }
+ ],
+ "estimates": [
+  {
+   "treatment": "late_delivery",
+   "naive_mae": 0.025594641522446105,
+   "adjusted_mae": 0.02989993620374794,
+   "pilot_mae": 0.010104067200414199,
+   "posterior_mae": 0.008706859611110009,
+   "ci_coverage": 0.0,
+   "n_pilots": 12
+  },
+  {
+   "treatment": "price_increase",
+   "naive_mae": 0.026281627559007658,
+   "adjusted_mae": 0.0017049903695422117,
+   "pilot_mae": 0.013297428400002044,
+   "posterior_mae": 0.008594726101551394,
+   "ci_coverage": 0.9166666666666666,
+   "n_pilots": 12
+  },
+  {
+   "treatment": "product_defect",
+   "naive_mae": 0.012398711881057478,
+   "adjusted_mae": 0.004472387513816797,
+   "pilot_mae": 0.011105844762358512,
+   "posterior_mae": 0.009949319302746354,
+   "ci_coverage": 0.8333333333333334,
+   "n_pilots": 12
+  },
+  {
+   "treatment": "slow_support",
+   "naive_mae": 0.008759011988393791,
+   "adjusted_mae": 0.004016772670673377,
+   "pilot_mae": NaN,
+   "posterior_mae": NaN,
+   "ci_coverage": 0.5833333333333334,
+   "n_pilots": 0
+  }
+ ],
+ "null_driver_called_supported": 0.0
+}

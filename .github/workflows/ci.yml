@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: cm, POSTGRES_PASSWORD: cm, POSTGRES_DB: cm_test}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U cm" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r backend/requirements.txt pytest
+      - name: Library tests
+        run: python -m pytest tests -q
+      - name: Backend tests (SQLite)
+        run: cd backend && python -m pytest tests -q
+      - name: Backend tests (Postgres)
+        run: cd backend && CM_TEST_DATABASE_URL=postgresql+psycopg2://cm:cm@localhost:5432/cm_test python -m pytest tests -q
+      - name: Migrations have no drift
+        run: |
+          cd backend && export CM_DATABASE_URL=sqlite:///./ci.db
+          alembic upgrade head && alembic check

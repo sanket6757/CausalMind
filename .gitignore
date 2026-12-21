@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyw
+.env
+*.env.local
+
+# Outputs (generated reports)
+outputs/
+report.html
+
+# Data files (Monte Carlo results)
+monte_carlo_main.json
+monte_carlo_scenario.json
+results.json
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+
+# IPython
+profile_default/
+
+# Test coverage
+.coverage
+htmlcov/
+
+# CausalMind specific
+.cdm_credentials/

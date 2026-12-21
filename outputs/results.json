@@ -1,0 +1,594 @@
+{
+  "config": {
+    "seed": 7,
+    "n_boot": 60,
+    "pre_months": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "post_months": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "pilot_budget": 3,
+    "bias_allowance": 0.5,
+    "rollout_months": 8,
+    "holdout_frac": 0.15,
+    "ltv": 1200.0,
+    "go_threshold": 0.5,
+    "late_effect": null
+  },
+  "monthly_churn": {
+    "0": 0.0785,
+    "1": 0.0735,
+    "2": 0.08575,
+    "3": 0.0705,
+    "4": 0.06775,
+    "5": 0.101,
+    "6": 0.0985,
+    "7": 0.095,
+    "8": 0.099,
+    "9": 0.104,
+    "10": 0.098,
+    "11": 0.104
+  },
+  "monthly_prevalence": {
+    "price_increase": {
+      "0": 0.018,
+      "1": 0.01925,
+      "2": 0.01875,
+      "3": 0.019,
+      "4": 0.017,
+      "5": 0.319,
+      "6": 0.32,
+      "7": 0.31225,
+      "8": 0.30775,
+      "9": 0.315,
+      "10": 0.30325,
+      "11": 0.30375
+    },
+    "late_delivery": {
+      "0": 0.22575,
+      "1": 0.22275,
+      "2": 0.2255,
+      "3": 0.21625,
+      "4": 0.21975,
+      "5": 0.233,
+      "6": 0.34775,
+      "7": 0.36125,
+      "8": 0.37325,
+      "9": 0.34925,
+      "10": 0.365,
+      "11": 0.36275
+    },
+    "product_defect": {
+      "0": 0.09275,
+      "1": 0.0915,
+      "2": 0.094,
+      "3": 0.09125,
+      "4": 0.0835,
+      "5": 0.0895,
+      "6": 0.079,
+      "7": 0.08225,
+      "8": 0.22525,
+      "9": 0.24625,
+      "10": 0.23675,
+      "11": 0.22575
+    },
+    "slow_support": {
+      "0": 0.18575,
+      "1": 0.1835,
+      "2": 0.18575,
+      "3": 0.18525,
+      "4": 0.177,
+      "5": 0.17,
+      "6": 0.19275,
+      "7": 0.1935,
+      "8": 0.196,
+      "9": 0.21025,
+      "10": 0.19875,
+      "11": 0.19175
+    }
+  },
+  "hypotheses": [
+    {
+      "treatment": "price_increase",
+      "label": "Price increase",
+      "adjustment_set": [
+        "month",
+        "segment",
+        "usage_score"
+      ],
+      "prevalence": 0.18941666666666668,
+      "naive": 0.008701632888457614,
+      "regression": 0.03451613829838325,
+      "aipw": 0.035490956136364084,
+      "ci_lo": 0.030210427337966392,
+      "ci_hi": 0.04194720419994643,
+      "se": 0.003327852070721213,
+      "p_value": 0.0,
+      "baseline_risk": 0.061187442455804854,
+      "e_value": 2.537365728761916,
+      "refutations": {
+        "placebo_treatment": {
+          "value": -0.0005742375846289466,
+          "passed": true
+        },
+        "random_common_cause": {
+          "value": 0.03549608290786584,
+          "passed": true
+        },
+        "data_subset": {
+          "value": 0.03683208265317982,
+          "passed": true
+        }
+      },
+      "verdict": "SUPPORTED",
+      "rationale": "Adjusted effect +3.5% (95% CI +3.0% to +4.2%); an unmeasured confounder would need risk-ratio >= 2.5 with both exposure and churn to erase it. Adjustment moved the estimate by +2.7% versus the raw gap. Observational only: confirm with an experiment before large spend."
+    },
+    {
+      "treatment": "late_delivery",
+      "label": "Late delivery",
+      "adjustment_set": [
+        "month",
+        "order_volume",
+        "region"
+      ],
+      "prevalence": 0.2918541666666667,
+      "naive": 0.06183646312057102,
+      "regression": 0.06490794975580215,
+      "aipw": 0.06494605509386274,
+      "ci_lo": 0.05768589877866388,
+      "ci_hi": 0.07038296122190824,
+      "se": 0.0033134326239336446,
+      "p_value": 0.0,
+      "baseline_risk": 0.06846817861303996,
+      "e_value": 3.3080879315747778,
+      "refutations": {
+        "placebo_treatment": {
+          "value": -0.0006443296264228711,
+          "passed": true
+        },
+        "random_common_cause": {
+          "value": 0.06495357185975942,
+          "passed": true
+        },
+        "data_subset": {
+          "value": 0.061543806842787645,
+          "passed": true
+        }
+      },
+      "verdict": "SUPPORTED",
+      "rationale": "Adjusted effect +6.5% (95% CI +5.8% to +7.0%); an unmeasured confounder would need risk-ratio >= 3.3 with both exposure and churn to erase it. Observational only: confirm with an experiment before large spend."
+    },
+    {
+      "treatment": "product_defect",
+      "label": "Product defect",
+      "adjustment_set": [
+        "month",
+        "segment",
+        "tenure_months"
+      ],
+      "prevalence": 0.13647916666666668,
+      "naive": 0.09932368328539683,
+      "regression": 0.08825152563449841,
+      "aipw": 0.08842307747936502,
+      "ci_lo": 0.079908474910392,
+      "ci_hi": 0.0969895310422834,
+      "se": 0.005069640844129421,
+      "p_value": 0.0,
+      "baseline_risk": 0.08696999228097692,
+      "e_value": 3.4486306646908593,
+      "refutations": {
+        "placebo_treatment": {
+          "value": 2.2637793279405276e-05,
+          "passed": true
+        },
+        "random_common_cause": {
+          "value": 0.08842715138958912,
+          "passed": true
+        },
+        "data_subset": {
+          "value": 0.09462060423835543,
+          "passed": true
+        }
+      },
+      "verdict": "SUPPORTED",
+      "rationale": "Adjusted effect +8.8% (95% CI +8.0% to +9.7%); an unmeasured confounder would need risk-ratio >= 3.4 with both exposure and churn to erase it. Adjustment moved the estimate by -1.1% versus the raw gap. Observational only: confirm with an experiment before large spend."
+    },
+    {
+      "treatment": "slow_support",
+      "label": "Slow support response",
+      "adjustment_set": [
+        "segment",
+        "ticket_count"
+      ],
+      "prevalence": 0.1891875,
+      "naive": 0.01631340019867783,
+      "regression": 0.007645937528505527,
+      "aipw": 0.007895550573134022,
+      "ci_lo": 0.001582441349389211,
+      "ci_hi": 0.016935595356427424,
+      "se": 0.0038479089416490098,
+      "p_value": 0.04017871962030273,
+      "baseline_risk": 0.09495655822545644,
+      "e_value": 1.3832538145115418,
+      "refutations": {
+        "placebo_treatment": {
+          "value": -0.0013910748893822254,
+          "passed": true
+        },
+        "random_common_cause": {
+          "value": 0.007900362784635356,
+          "passed": true
+        },
+        "data_subset": {
+          "value": 0.008284642284116484,
+          "passed": true
+        }
+      },
+      "verdict": "MINOR",
+      "rationale": "Statistically detectable (+0.8%, CI +0.2% to +1.7%) but below the 1.5% materiality threshold, and within the range that residual confounding or model misspecification could produce. Low priority; verify only if cheap."
+    }
+  ],
+  "decomposition": {
+    "pre_rate": 0.0752,
+    "post_rate": 0.09992857142857142,
+    "rise": 0.02472857142857142,
+    "rows": [
+      {
+        "treatment": "price_increase",
+        "label": "Price increase",
+        "delta_prevalence": 0.2931714285714285,
+        "adjusted": 0.010404934311863767,
+        "naive": 0.0025510701448132446,
+        "verdict": "SUPPORTED"
+      },
+      {
+        "treatment": "late_delivery",
+        "label": "Late delivery",
+        "delta_prevalence": 0.11975,
+        "adjusted": 0.007777290097490063,
+        "naive": 0.007404916458688379,
+        "verdict": "SUPPORTED"
+      },
+      {
+        "treatment": "product_defect",
+        "label": "Product defect",
+        "delta_prevalence": 0.07865000000000001,
+        "adjusted": 0.00695447504375206,
+        "naive": 0.007811807690396462,
+        "verdict": "SUPPORTED"
+      },
+      {
+        "treatment": "slow_support",
+        "label": "Slow support response",
+        "delta_prevalence": 0.009835714285714281,
+        "adjusted": 7.765837956575388e-05,
+        "naive": 0.00016045394338270972,
+        "verdict": "MINOR"
+      }
+    ],
+    "explained": 0.025214357832671643,
+    "unexplained": -0.000485786404100224
+  },
+  "candidates": [
+    {
+      "treatment": "slow_support",
+      "est": 0.007895550573134022,
+      "se": 0.0038479089416490098,
+      "prior_mean": 0.007895550573134022,
+      "prior_sd": 0.010714774996388043,
+      "breakeven": 0.008333333333333333,
+      "p_worthwhile": 0.483704606726437,
+      "net_per_exposed": -0.47280538101525593,
+      "exposed_per_year": 9081.0,
+      "annual_value_now": 0.0,
+      "evpi_annual": 39811.04073186157,
+      "verdict": "MINOR",
+      "action": "DEFER",
+      "pilot_n_per_arm": 3000,
+      "pilot_months": 7.928642220019822,
+      "intervention": {
+        "treatment": "slow_support",
+        "name": "Support SLA upgrade",
+        "description": "Add capacity so first response lands within the SLA.",
+        "cost_per_exposed": 9.0,
+        "efficacy": 0.9
+      }
+    },
+    {
+      "treatment": "price_increase",
+      "est": 0.035490956136364084,
+      "se": 0.003327852070721213,
+      "prior_mean": 0.035490956136364084,
+      "prior_sd": 0.01805482182888918,
+      "breakeven": 0.041666666666666664,
+      "p_worthwhile": 0.3661554084282832,
+      "net_per_exposed": -5.928682109090481,
+      "exposed_per_year": 9092.0,
+      "annual_value_now": 0.0,
+      "evpi_annual": 39559.21593738613,
+      "verdict": "SUPPORTED",
+      "action": "PILOT",
+      "pilot_n_per_arm": 790,
+      "pilot_months": 2.0853497580290363,
+      "intervention": {
+        "treatment": "price_increase",
+        "name": "Roll back price rise for exposed accounts",
+        "description": "Revert or grandfather the new price for accounts hit by the increase.",
+        "cost_per_exposed": 40.0,
+        "efficacy": 0.8
+      }
+    },
+    {
+      "treatment": "late_delivery",
+      "est": 0.06494605509386274,
+      "se": 0.0033134326239336446,
+      "prior_mean": 0.06494605509386274,
+      "prior_sd": 0.03264163528098908,
+      "breakeven": 0.030555555555555555,
+      "p_worthwhile": 0.8539618519527599,
+      "net_per_exposed": 24.761159667581175,
+      "exposed_per_year": 14009.0,
+      "annual_value_now": 346879.0857831447,
+      "evpi_annual": 24744.36099416974,
+      "verdict": "SUPPORTED",
+      "action": "PILOT",
+      "pilot_n_per_arm": 1944,
+      "pilot_months": 3.330430437575844,
+      "intervention": {
+        "treatment": "late_delivery",
+        "name": "Priority logistics for at-risk orders",
+        "description": "Expedite fulfilment for the regions / order sizes that are slipping.",
+        "cost_per_exposed": 22.0,
+        "efficacy": 0.6
+      }
+    },
+    {
+      "treatment": "product_defect",
+      "est": 0.08842307747936502,
+      "se": 0.005069640844129421,
+      "prior_mean": 0.08842307747936502,
+      "prior_sd": 0.04450125184777292,
+      "breakeven": 0.04523809523809524,
+      "p_worthwhile": 0.8340818416564659,
+      "net_per_exposed": 36.27538508266662,
+      "exposed_per_year": 6551.000000000001,
+      "annual_value_now": 237640.04767654903,
+      "evpi_annual": 21577.915511957435,
+      "verdict": "SUPPORTED",
+      "action": "PILOT",
+      "pilot_n_per_arm": 1110,
+      "pilot_months": 4.066554724469546,
+      "intervention": {
+        "treatment": "product_defect",
+        "name": "Proactive defect remediation + credit",
+        "description": "Contact affected customers, replace the product, and apply a goodwill credit.",
+        "cost_per_exposed": 38.0,
+        "efficacy": 0.7
+      }
+    }
+  ],
+  "posteriors": {
+    "price_increase": {
+      "treatment": "price_increase",
+      "prior_mean": 0.035490956136364084,
+      "prior_sd": 0.01805482182888918,
+      "pilot_effect": 0.020253164556962022,
+      "pilot_se": 0.013921935662932927,
+      "post_mean": 0.025934986272627924,
+      "post_sd": 0.011024933882404546,
+      "breakeven": 0.041666666666666664,
+      "p_worthwhile": 0.07680171638703248,
+      "decision": "NO-GO",
+      "net_per_exposed": -15.102413178277192,
+      "close_call": false
+    },
+    "late_delivery": {
+      "treatment": "late_delivery",
+      "prior_mean": 0.06494605509386274,
+      "prior_sd": 0.03264163528098908,
+      "pilot_effect": 0.03960905349794239,
+      "pilot_se": 0.010352455976833309,
+      "post_mean": 0.04192470770425928,
+      "post_sd": 0.009868045701533136,
+      "breakeven": 0.030555555555555555,
+      "p_worthwhile": 0.8753636869551092,
+      "decision": "GO",
+      "net_per_exposed": 8.185789547066683,
+      "close_call": false
+    },
+    "product_defect": {
+      "treatment": "product_defect",
+      "prior_mean": 0.08842307747936502,
+      "prior_sd": 0.04450125184777292,
+      "pilot_effect": 0.07387387387387387,
+      "pilot_se": 0.014910698375837235,
+      "post_mean": 0.07534240022584457,
+      "post_sd": 0.014138179441287403,
+      "breakeven": 0.04523809523809524,
+      "p_worthwhile": 0.9833849237506358,
+      "decision": "GO",
+      "net_per_exposed": 25.28761618970944,
+      "close_call": false
+    }
+  },
+  "pilots": {
+    "price_increase": {
+      "n_per_arm": 790,
+      "months": 2,
+      "churn_control": 0.09367088607594937,
+      "churn_remediate": 0.07341772151898734
+    },
+    "late_delivery": {
+      "n_per_arm": 1944,
+      "months": 3,
+      "churn_control": 0.1383744855967078,
+      "churn_remediate": 0.09876543209876543
+    },
+    "product_defect": {
+      "n_per_arm": 1110,
+      "months": 3,
+      "churn_control": 0.18288288288288287,
+      "churn_remediate": 0.109009009009009
+    }
+  },
+  "go": [
+    "late_delivery",
+    "product_defect"
+  ],
+  "rollout": {
+    "months": [
+      15,
+      22
+    ],
+    "plan": {
+      "late_delivery": 0.6,
+      "product_defect": 0.7
+    },
+    "itt": {
+      "reduction": 0.018787316023353373,
+      "se": 0.004611275480901565,
+      "lo": 0.009749216080786306,
+      "hi": 0.02782541596592044,
+      "n_treated": 27186,
+      "n_holdout": 4814,
+      "churn_treated": 0.08029868314573678,
+      "churn_holdout": 0.09908599916909015
+    },
+    "exposed": {
+      "reduction": 0.04069084638581695,
+      "se": 0.007552603276419868,
+      "lo": 0.02588774396403401,
+      "hi": 0.05549394880759989,
+      "n_treated": 13917,
+      "n_holdout": 2404
+    },
+    "economics": {
+      "avoided_churners": 510.75197341088483,
+      "avoided_value": 612902.3680930618,
+      "cost": 456530.0,
+      "net_value": 156372.36809306184
+    },
+    "predicted_itt_reduction": 0.021214648984948105
+  },
+  "truth": {
+    "price_increase": {
+      "true_att": 0.03665443263537249,
+      "true_rise_contribution": 0.010610137351860635,
+      "naive_error": -0.027952799746914878,
+      "adjusted_error": -0.0011634764990084076,
+      "posterior_error": -0.010719446362744568,
+      "pilot_error": -0.01640126807841047,
+      "ci_covers_truth": true,
+      "truly_worthwhile": false
+    },
+    "late_delivery": {
+      "true_att": 0.041187662072523085,
+      "true_rise_contribution": 0.006526267290958478,
+      "naive_error": 0.020648801048047935,
+      "adjusted_error": 0.023758393021339655,
+      "posterior_error": 0.0007370456317361967,
+      "pilot_error": -0.0015786085745806977,
+      "ci_covers_truth": false,
+      "truly_worthwhile": true
+    },
+    "product_defect": {
+      "true_att": 0.09145592408250257,
+      "true_rise_contribution": 0.008582740699508908,
+      "naive_error": 0.007867759202894259,
+      "adjusted_error": -0.0030328466031375456,
+      "posterior_error": -0.016113523856658,
+      "pilot_error": -0.0175820502086287,
+      "ci_covers_truth": true,
+      "truly_worthwhile": true
+    },
+    "slow_support": {
+      "true_att": 0.0,
+      "true_rise_contribution": 0.0,
+      "naive_error": 0.01631340019867783,
+      "adjusted_error": 0.007895550573134022,
+      "posterior_error": null,
+      "pilot_error": null,
+      "ci_covers_truth": false,
+      "truly_worthwhile": false
+    }
+  },
+  "strategies": {
+    "Do nothing": {
+      "customers": 32000,
+      "baseline_churners": 3266.5168657123977,
+      "avoided": 0.0,
+      "cost": 0.0,
+      "net": 0.0,
+      "treatments": []
+    },
+    "Fix everything": {
+      "customers": 32000,
+      "baseline_churners": 3266.5168657123977,
+      "avoided": 972.6310703175923,
+      "cost": 985146.0,
+      "net": 182011.2843811107,
+      "treatments": [
+        "late_delivery",
+        "price_increase",
+        "product_defect",
+        "slow_support"
+      ]
+    },
+    "Correlation playbook (act on raw gaps >= 1 pt)": {
+      "customers": 32000,
+      "baseline_churners": 3266.5168657123977,
+      "avoided": 737.3027824469132,
+      "cost": 586346.0,
+      "net": 298417.3389362958,
+      "treatments": [
+        "late_delivery",
+        "product_defect",
+        "slow_support"
+      ]
+    },
+    "Adjusted estimates only (no experiments)": {
+      "customers": 32000,
+      "baseline_churners": 3266.5168657123977,
+      "avoided": 737.3027824469132,
+      "cost": 528728.0,
+      "net": 356035.3389362958,
+      "treatments": [
+        "late_delivery",
+        "product_defect"
+      ]
+    },
+    "CausalMind (pilot, update, roll out)": {
+      "customers": 32000,
+      "baseline_churners": 3266.5168657123977,
+      "avoided": 737.3027824469132,
+      "cost": 528728.0,
+      "net": 356035.3389362958,
+      "treatments": [
+        "late_delivery",
+        "product_defect"
+      ]
+    },
+    "Oracle (knows true effects)": {
+      "customers": 32000,
+      "baseline_churners": 3266.5168657123977,
+      "avoided": 737.3027824469132,
+      "cost": 528728.0,
+      "net": 356035.3389362958,
+      "treatments": [
+        "late_delivery",
+        "product_defect"
+      ]
+    }
+  }
+}
